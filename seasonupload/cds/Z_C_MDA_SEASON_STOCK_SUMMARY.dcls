@@ -1,0 +1,11 @@
+@EndUserText.label: 'Season Stock - Access Control'
+@MappingRole: true
+define role Z_C_MDA_SEASON_STOCK_SUMMARY {
+    grant 
+        select
+            on
+                Z_C_MDA_SEASON_STOCK_SUMMARY
+                    where
+                        (UploadId) = aspect pfcg_auth(Z_MDA_SEASON, UPLOADID, ACTVT = '03');
+                        
+}

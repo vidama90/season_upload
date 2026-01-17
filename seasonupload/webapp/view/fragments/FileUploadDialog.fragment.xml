@@ -1,0 +1,106 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified">
+    <Dialog id="fileUploadDialog" title="Excel File Upload" contentWidth="600px" contentHeight="400px">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- Department Display -->
+                <Panel headerText="Department Information" class="sapUiSmallMarginBottom">
+                    <content>
+                        <HBox alignItems="Center">
+                            <Text text="Department: " class="sapUiSmallMarginEnd"/>
+                            <ObjectStatus text="{view>/department}" state="Success"/>
+                        </HBox>
+                    </content>
+                </Panel>
+
+                <!-- File Selection -->
+                <Panel headerText="File Selection" class="sapUiSmallMarginBottom">
+                    <content>
+                        <VBox>
+                            <MessageStrip 
+                                text="Select an Excel file (.xlsx or .xls) with maximum size of 10 MB"
+                                type="Information"
+                                class="sapUiSmallMarginBottom"/>
+                                
+                            <unified:FileUploader
+                                id="dialogFileUploader"
+                                name="excelFile"
+                                uploadUrl=""
+                                tooltip="Select Excel file to upload"
+                                fileType="xlsx,xls"
+                                maximumFileSize="10"
+                                width="100%"
+                                change="onDialogFileChange"
+                                typeMissmatch="onTypeMissmatch"
+                                fileSizeExceed="onFileSizeExceed"/>
+                                
+                            <!-- File Info -->
+                            <Panel visible="{view>/fileSelected}" class="sapUiSmallMarginTop fileInfoPanel">
+                                <content>
+                                    <VBox>
+                                        <Label text="Selected File:"/>
+                                        <Text text="{view>/fileName}" class="sapUiSmallMarginBegin"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Validation Results -->
+                <Panel id="dialogResultsPanel" headerText="Validation Results" visible="false">
+                    <content>
+                        <VBox>
+                            <MessageStrip id="dialogResultMessage" class="sapUiSmallMarginBottom"/>
+                            <Table id="dialogValidationTable" visible="false" class="validationResults">
+                                <columns>
+                                    <Column width="60px">
+                                        <Text text="Row"/>
+                                    </Column>
+                                    <Column width="80px">
+                                        <Text text="Column"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Message"/>
+                                    </Column>
+                                    <Column width="80px">
+                                        <Text text="Type"/>
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem class="{= ${type} === 'Error' ? 'errorRow' : 'warningRow' }">
+                                        <Text text="{row}"/>
+                                        <Text text="{column}"/>
+                                        <Text text="{message}"/>
+                                        <ObjectStatus 
+                                            text="{type}" 
+                                            state="{= ${type} === 'Error' ? 'Error' : 'Warning' }"/>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button 
+                text="Validate File" 
+                type="Ghost" 
+                icon="sap-icon://validate"
+                press="onValidateFileDialog"
+                enabled="{view>/fileSelected}"/>
+        </beginButton>
+        <endButton>
+            <Button 
+                text="Upload" 
+                type="Emphasized" 
+                icon="sap-icon://upload"
+                press="onSubmitFileDialog"
+                enabled="{view>/isValidated}"/>
+            <Button text="Cancel" press="onCancelDialog"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

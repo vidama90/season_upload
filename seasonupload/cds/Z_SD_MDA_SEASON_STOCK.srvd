@@ -1,0 +1,4 @@
+@EndUserText.label: 'Season Stock Service'
+define service Z_SD_MDA_SEASON_STOCK {
+  expose Z_C_MDA_SEASON_STOCK_SUMMARY as SeasonStock;
+}

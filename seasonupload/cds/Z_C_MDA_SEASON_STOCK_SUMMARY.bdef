@@ -1,0 +1,21 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for Z_C_MDA_SEASON_STOCK_SUMMARY alias SeasonStock
+{
+  use etag;
+
+  field ( readonly )
+  UploadId,
+  Brand,
+  CurrentSeason,
+  CurrentCollection,
+  NewSeason,
+  NewCollection,
+  SumStock,
+  BaseUnit,
+  SumCost,
+  Currency;
+
+}

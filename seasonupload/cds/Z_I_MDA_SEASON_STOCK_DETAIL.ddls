@@ -1,0 +1,34 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Season Stock Detail - Base View'
+@Metadata.ignorePropagatedAnnotations: true
+
+define view entity Z_I_MDA_SEASON_STOCK_DETAIL
+  as select from z_i_mda_material_season as Season
+    left outer join I_Product as Material 
+      on Season.Matnr = Material.Product
+    left outer join I_BrandText as Brand
+      on Brand.Brand = Material.Brand  
+    left outer join z_i_mda_material_valuation as Valuation
+      on Valuation.Matnr = Material.Product
+{
+  key Season.Matnr,
+  key Brand.Brand,
+  key Season.UploadId,
+  
+  Brand.BrandName,
+  Season.FshSeasonOld,
+  Season.FshCollectionOld,
+  Season.FshSeason,
+  Season.FshCollection,
+  
+  @Semantics.quantity.unitOfMeasure: 'BaseUnit'
+  Valuation.Lbkum as StockQuantity,
+  
+  Valuation.BaseUnit,
+  
+  @Semantics.amount.currencyCode: 'Currency'
+  Valuation.Salk3 as StockValue,
+  
+  Valuation.Currency
+}

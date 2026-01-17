@@ -1,0 +1,34 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Season Stock Summary - Interface View'
+@Metadata.ignorePropagatedAnnotations: true
+
+define view entity Z_I_MDA_SEASON_STOCK_SUMMARY
+  as select from Z_I_MDA_SEASON_STOCK_DETAIL
+{
+  key UploadId,
+  key BrandName as Brand,
+  key FshSeasonOld as CurrentSeason,
+  key FshCollectionOld as CurrentCollection,
+  key FshSeason as NewSeason,
+  key FshCollection as NewCollection,
+  
+  @Semantics.quantity.unitOfMeasure: 'BaseUnit'
+  sum( StockQuantity ) as SumStock,
+  
+  BaseUnit,
+  
+  @Semantics.amount.currencyCode: 'Currency'  
+  sum( StockValue ) as SumCost,
+  
+  Currency
+}
+group by
+  UploadId,
+  BrandName,
+  FshSeasonOld,
+  FshCollectionOld, 
+  FshSeason,
+  FshCollection,
+  BaseUnit,
+  Currency

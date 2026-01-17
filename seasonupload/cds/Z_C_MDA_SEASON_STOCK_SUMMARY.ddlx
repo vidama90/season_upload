@@ -1,0 +1,147 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Season Stock',
+    typeNamePlural: 'Season Stocks',
+    title: {
+      type: #STANDARD,
+      value: 'Brand'
+    }
+  }
+}
+
+annotate view Z_C_MDA_SEASON_STOCK_SUMMARY with
+{
+  @UI.facet: [ {
+    id: 'SeasonStockDetails',
+    type: #COLLECTION,
+    label: 'Season Stock Details',
+    position: 10
+  }, {
+    parentId: 'SeasonStockDetails',
+    id: 'GeneralInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'General Information',
+    targetQualifier: 'GeneralInfo',
+    position: 10
+  }, {
+    parentId: 'SeasonStockDetails', 
+    id: 'StockInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Stock Information',
+    targetQualifier: 'StockInfo',
+    position: 20
+  } ]
+
+  @UI.fieldGroup: [ {
+    qualifier: 'GeneralInfo',
+    position: 10,
+    label: 'Upload ID'
+  } ]
+  @UI.hidden: true
+  UploadId;
+
+  @UI.lineItem: [ {
+    position: 20,
+    importance: #HIGH,
+    label: 'Brand'
+  } ]
+  @UI.fieldGroup: [ {
+    qualifier: 'GeneralInfo',
+    position: 20,
+    label: 'Brand'
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  Brand;
+
+  @UI.lineItem: [ {
+    position: 30,
+    importance: #MEDIUM,
+    label: 'Current Season'
+  } ]
+  @UI.fieldGroup: [ {
+    qualifier: 'GeneralInfo',
+    position: 30,
+    label: 'Current Season'
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  CurrentSeason;
+
+  @UI.lineItem: [ {
+    position: 40,
+    importance: #MEDIUM,
+    label: 'Current Collection'
+  } ]
+  @UI.fieldGroup: [ {
+    qualifier: 'GeneralInfo',
+    position: 40,
+    label: 'Current Collection'
+  } ]
+  CurrentCollection;
+
+  @UI.lineItem: [ {
+    position: 50,
+    importance: #MEDIUM,
+    label: 'New Season'
+  } ]
+  @UI.fieldGroup: [ {
+    qualifier: 'GeneralInfo',
+    position: 50,
+    label: 'New Season'
+  } ]
+  NewSeason;
+
+  @UI.lineItem: [ {
+    position: 60,
+    importance: #MEDIUM,
+    label: 'New Collection'
+  } ]
+  @UI.fieldGroup: [ {
+    qualifier: 'GeneralInfo',
+    position: 60,
+    label: 'New Collection'
+  } ]
+  NewCollection;
+
+  @UI.lineItem: [ {
+    position: 70,
+    importance: #HIGH,
+    label: 'Stock Quantity'
+  } ]
+  @UI.fieldGroup: [ {
+    qualifier: 'StockInfo',
+    position: 10,
+    label: 'Stock Quantity'
+  } ]
+  SumStock;
+
+  @UI.lineItem: [ {
+    position: 80,
+    importance: #HIGH,
+    label: 'Stock Value'
+  } ]
+  @UI.fieldGroup: [ {
+    qualifier: 'StockInfo',
+    position: 20,
+    label: 'Stock Value'
+  } ]
+  SumCost;
+
+  @UI.fieldGroup: [ {
+    qualifier: 'StockInfo',
+    position: 30,
+    label: 'Base Unit'
+  } ]
+  BaseUnit;
+
+  @UI.fieldGroup: [ {
+    qualifier: 'StockInfo',
+    position: 40,
+    label: 'Currency'
+  } ]
+  Currency;
+}

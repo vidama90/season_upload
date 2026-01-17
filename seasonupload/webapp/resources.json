@@ -1,0 +1,16 @@
+{
+  "resources": [
+    {
+      "uri": "template/ATI_Fashion.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "uri": "template/Ounass_Fashion.xlsx", 
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "uri": "template/Beauty.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    }
+  ]
+}

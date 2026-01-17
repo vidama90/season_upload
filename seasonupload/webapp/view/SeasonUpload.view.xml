@@ -1,0 +1,171 @@
+<mvc:View controllerName="com.atg.mda.seasonupload.controller.SeasonUpload"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:upload="sap.m.upload"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns="sap.m">
+    
+    <f:DynamicPage id="dynamicPage" toggleHeaderOnTitleClick="false" showFooter="true">
+        
+        <!-- Page Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title id="pageTitle" text="{view>/pageTitle}" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- Collapsible Header -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <VBox>
+                    <!-- Department Information -->
+                    <FlexBox alignItems="Center" class="sapUiSmallMarginBottom">
+                        <core:Icon src="sap-icon://building" class="sapUiTinyMarginEnd" color="#0854A0" />
+                        <Text text="{i18n>departmentLabel}" class="sapUiTinyMarginEnd" />
+                        <Text id="departmentText" text="" />
+                    </FlexBox>
+                    
+                    <!-- Template Download Info -->
+                    <MessageStrip 
+                        text="{i18n>templateDownloadDescription}" 
+                        type="Information" 
+                        showIcon="true"
+                        class="sapUiSmallMarginTop" />
+                </VBox>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- Main Content -->
+        <f:content>
+            <VBox>
+                
+                <!-- File Upload Section -->
+                <Panel headerText="{i18n>fileUploadTitle}" class="sapUiResponsiveMargin">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <Text text="{i18n>fileUploadDescription}" class="sapUiSmallMarginBottom" />
+                            
+                            <!-- File Size Limit Info -->
+                            <MessageStrip 
+                                text="{i18n>fileSizeLimit}" 
+                                type="Information" 
+                                class="sapUiSmallMarginBottom" />
+                            
+                            <!-- File Upload Control -->
+                            <upload:UploadSet
+                                id="uploadSet"
+                                maxFileNameLength="55"
+                                maxFileSize="10"
+                                mediaTypes="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                                fileTypes="xlsx,xls"
+                                instantUpload="false"
+                                showIcons="true"
+                                visible="{= !${view>/fileSelected} }"
+                                afterItemAdded="onFileChange"
+                                fileTypeMismatch="onTypeMissmatch"
+                                fileSizeExceed="onFileSizeExceed"
+                                class="sapUiSmallMarginBottom" />
+                            
+                            <!-- Selected File Display -->
+                            <HBox visible="{view>/fileSelected}" alignItems="Center" class="sapUiSmallMarginTop">
+                                <core:Icon src="sap-icon://document" color="Success" class="sapUiTinyMarginEnd" />
+                                <Text text="Selected: {view>/fileName}" class="sapUiTinyMarginEnd" />
+                                <Button 
+                                    icon="sap-icon://decline" 
+                                    type="Transparent" 
+                                    tooltip="Remove file"
+                                    press="resetFileSelection" />
+                            </HBox>
+                            
+                            <!-- Upload Status -->
+                            <VBox id="uploadStatusBox" visible="false" class="sapUiSmallMarginTop">
+                                <Text id="uploadStatusText" />
+                                <ProgressIndicator 
+                                    id="uploadProgress" 
+                                    visible="false"
+                                    width="100%" 
+                                    class="sapUiSmallMarginTop" />
+                            </VBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Material Variants Tree Section - HIDDEN -->
+                <Panel headerText="Material Variants" visible="false" class="sapUiSmallMarginTop">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <Text text="View material variants in hierarchical tree structure" class="sapUiSmallMarginBottom" />
+                            <Button 
+                                text="Open Material Variants Tree"
+                                type="Default"
+                                icon="sap-icon://tree"
+                                press="onOpenMaterialTree"
+                                class="sapUiSmallMarginTop" />
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Results Section -->
+                <Panel id="resultsPanel" headerText="{i18n>resultsTitle}" visible="false" class="sapUiResponsiveMargin">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <MessageStrip id="resultMessage" class="sapUiSmallMarginBottom" />
+                            <Table id="validationResultsTable" visible="false" items="{view>/validationResults}">
+                                <columns>
+                                    <Column width="60px">
+                                        <Text text="{i18n>rowNumber}" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="{i18n>columnName}" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="{i18n>errorMessage}" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="{i18n>currentValue}" />
+                                    </Column>
+                                    <Column width="80px">
+                                        <Text text="{i18n>errorType}" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem class="{= ${view>type} === 'Error' ? 'errorRow' : 'warningRow' }">
+                                        <Text text="{view>row}" />
+                                        <Text text="{view>column}" />
+                                        <Text text="{view>message}" />
+                                        <Text text="{view>value}" maxLines="2" />
+                                        <ObjectStatus 
+                                            text="{view>type}" 
+                                            state="{= ${view>type} === 'Error' ? 'Error' : 'Warning' }" />
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </f:content>
+
+        <!-- Sticky Footer with Action Buttons -->
+        <f:footer>
+            <OverflowToolbar>
+                <Button 
+                    id="downloadTemplateBtn"
+                    text="{i18n>downloadTemplateButton}" 
+                    type="Default" 
+                    icon="sap-icon://download" 
+                    press="onDownloadTemplate" />
+                <ToolbarSpacer />
+                <Button 
+                    id="submitBtn"
+                    text="{i18n>submitButton}" 
+                    type="Emphasized" 
+                    icon="sap-icon://upload" 
+                    press="onSubmitFile"
+                    enabled="false" />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

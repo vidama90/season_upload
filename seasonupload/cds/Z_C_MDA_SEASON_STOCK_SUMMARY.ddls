@@ -1,0 +1,30 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Season Stock - Consumption View'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #S,
+    dataClass: #MIXED
+}
+
+define view entity Z_C_MDA_SEASON_STOCK_SUMMARY 
+  as select from Z_I_MDA_SEASON_STOCK_SUMMARY
+{
+  key UploadId,
+  key Brand,
+  key CurrentSeason,
+  key CurrentCollection, 
+  key NewSeason,
+  key NewCollection,
+  
+  @Semantics.quantity.unitOfMeasure: 'BaseUnit'
+  SumStock,
+  
+  BaseUnit,
+  
+  @Semantics.amount.currencyCode: 'Currency'
+  SumCost,
+  
+  Currency
+}

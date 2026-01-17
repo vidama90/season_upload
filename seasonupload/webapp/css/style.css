@@ -1,0 +1,110 @@
+/* Enter your custom styles here */
+
+/* Season Upload Application Styles */
+.seasonUploadPage {
+    background-color: #f7f7f7;
+}
+
+.departmentInfo {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #0a6ed1;
+}
+
+.uploadSection {
+    border: 2px dashed #d9d9d9;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    transition: border-color 0.3s ease;
+}
+
+.uploadSection:hover {
+    border-color: #0a6ed1;
+}
+
+.uploadSection.dragOver {
+    border-color: #0a6ed1;
+    background-color: #f0f8ff;
+}
+
+.fileUploadContainer .sapUiUfdFileName {
+    font-weight: bold;
+    color: #0a6ed1;
+}
+
+.validationResults {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.errorRow {
+    background-color: #ffe6e6 !important;
+}
+
+.warningRow {
+    background-color: #fff4e6 !important;
+}
+
+.successMessage {
+    background-color: #e6f7e6;
+    border-left: 4px solid #4caf50;
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+.errorMessage {
+    background-color: #ffe6e6;
+    border-left: 4px solid #f44336;
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+.templateDownloadBtn {
+    min-width: 200px;
+}
+
+.actionButtonsContainer {
+    padding: 1rem;
+    border-top: 1px solid #e0e0e0;
+    background-color: #fafafa;
+}
+
+.fileInfoPanel {
+    background-color: #f0f8ff;
+    border: 1px solid #0a6ed1;
+    border-radius: 4px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.progressContainer {
+    margin-top: 1rem;
+}
+
+.departmentBadge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: #0a6ed1;
+    color: white;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sapMPanel .sapMPanelContent {
+        padding: 0.5rem;
+    }
+    
+    .templateDownloadBtn {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .actionButtonsContainer .sapMBtn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
